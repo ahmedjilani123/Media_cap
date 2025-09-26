@@ -1,0 +1,46 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Media
+# @name Media_GET
+GET {{server}}/odata/v4/media/Media('4d5937b3-dd46-4a16-b398-737edcb03e8e')/content
+Authorization: Basic {{username}}:{{password}}
+
+
+### Media
+# @name Media_POST
+POST {{server}}/odata/v4/media/Media
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "mediaType": "pdf",
+  "FileName": "sample"
+}
+
+
+### Media
+# @name Media_PATCH
+PUT {{server}}/odata/v4/media/Media('4d5937b3-dd46-4a16-b398-737edcb03e8e')/content
+Content-Type: application/pdf
+Authorization: Basic {{username}}:{{password}}
+
+< ./sample.pdf
+
+
+### Media
+# @name Media_DELETE
+DELETE {{server}}/odata/v4/media/Media/18138652-f03e-4f1a-9e07-0dce90ac0920
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+### Media
+
+POST {{server}}/odata/v2/media/Media
+slug: sample.pdf
+Content-Type: application/pdf
+Authorization: Basic {{username}}:{{password}}
+
+< ./sample.pdf
